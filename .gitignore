@@ -21,3 +21,7 @@ dist/
 
 # Firebase config (manual, never committed)
 google-services.json
+
+# local logs and machine config
+*.log
+local.properties
