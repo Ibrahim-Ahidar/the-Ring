@@ -129,9 +129,18 @@ Pushing a `mobile-v*` tag runs [.github/workflows/android-release.yml](.github/w
 
 ## Deploy to Vercel
 
-1. Connect the repository to Vercel (Next.js preset).
-2. Set required environment variables in the Vercel project settings (same names as `.env.example`).
-3. Deploy; the build step does not need secrets, but the running deployment must have all required vars or the server will fail fast at boot.
+Owner checklist (see [docs/plans/deploy-readiness.md](docs/plans/deploy-readiness.md) for what was verified):
+
+1. Create a Supabase project (hosted).
+2. From the repo root run `supabase link --project-ref <ref>` then `supabase db push` to apply `supabase/migrations`. The migrations create the storage buckets `attachments` (private) and `avatars` (public), and add `messages`, `message_reactions`, `message_hides`, `message_audio_plays`, `conversation_members`, `conversations` and `notifications` to the `supabase_realtime` publication, so no manual bucket or realtime setup is needed. Confirm both under Storage and Database > Replication.
+3. Auth > URL Configuration: set Site URL to the production URL, and add redirect URLs `<production URL>/auth/callback` and a preview pattern such as `https://*-<team>.vercel.app/auth/callback`.
+4. Auth > Email: keep "Confirm email" on (local config has `enable_confirmations = true`). Signup and password reset use a 6-digit code, so the Confirm signup and Reset password email templates must include `{{ .Token }}`. The built-in Supabase mailer is rate limited; configure custom SMTP for real use.
+5. Create the Vercel project from this repo with Root Directory `apps/web` (Next.js preset; `apps/web/vercel.json` sets the region). Leave "Include source files outside of the Root Directory" enabled so the workspace packages (`packages/*`) install. Add env vars (see `apps/web/.env.example`):
+   - `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (public)
+   - `SUPABASE_SERVICE_ROLE_KEY` (server-only, mark Sensitive, never `NEXT_PUBLIC_`)
+   - optional `SENTRY_DSN` (server-only)
+6. Optional demo data: from `apps/web` run `DEMO_SEED_ALLOW_REMOTE=1 node ../../scripts/seed-demo.mjs` with the hosted URL and service key in the environment. Without that flag the script refuses any non-local project.
+7. Smoke test: open the deployment in two browsers, sign up two users (confirm via the emailed code), start a 1:1 chat and check messages arrive live in both.
 
 ## Error reporting
 

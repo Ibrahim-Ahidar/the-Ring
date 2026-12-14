@@ -2,6 +2,8 @@
 
 import { randomUUID } from "node:crypto";
 
+import { getPublicEnv } from "@/platform/env/public";
+
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -26,7 +28,7 @@ import * as identity from "./service";
 import type { DeviceSession, OwnProfile, SignUpResult } from "./types";
 
 function appOrigin(): string {
-  return process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ?? "http://localhost:3000";
+  return getPublicEnv().appUrl.replace(/\/$/, "");
 }
 
 async function anonRpc() {
