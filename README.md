@@ -69,6 +69,28 @@ Storage buckets, Auth, Realtime, and PostgreSQL are enabled in `supabase/config.
 
 Without Docker, do not run `supabase start` on this machine; use a hosted Supabase project for integration, and rely on PGlite-backed tests for migration SQL where the harness supports it.
 
+## Demo accounts
+
+`scripts/seed-demo.mjs` creates three demo members with avatars and a few conversations (text, an image, reactions, a group). It is idempotent and reads the service role key from env only.
+
+```bash
+cd apps/web
+node ../../scripts/seed-demo.mjs          # needs NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY
+DEMO_DRY_RUN=1 node ../../scripts/seed-demo.mjs   # no network, logic check only
+```
+
+It refuses a non-local project unless `DEMO_SEED_ALLOW_REMOTE=1`; do not run it against production until #259 is done.
+
+Demo logins (DEMO ONLY: shared, public throwaway accounts, never reuse this password anywhere real):
+
+| Email | Password |
+| --- | --- |
+| `demo_maya@pulse.test` | `PulseDemo2026` |
+| `demo_omar@pulse.test` | `PulseDemo2026` |
+| `demo_lena@pulse.test` | `PulseDemo2026` |
+
+Demo accounts are flagged `app_metadata.demo = true`. The `20261026000000_demo_account_guards` migration rejects password or email changes and account deletion for them.
+
 ## Tests
 
 - **Unit and service tests:** `npm test` (Vitest). Many SQL tests use PGlite and do not require Docker.
