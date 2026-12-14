@@ -34,6 +34,7 @@ export async function AuthFrame({ title, subtitle, topEnd, children }: Props) {
             <div>
               <h1 className={styles.authTitle}>{title}</h1>
               <p className={styles.authSubtitle}>{subtitle}</p>
+              <p className={styles.authAbout}>{shell("landing.proposition")}</p>
             </div>
             {children}
           </div>

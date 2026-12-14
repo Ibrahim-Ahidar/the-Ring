@@ -65,6 +65,13 @@
   color: var(--color-text-muted);
 }
 
+.authAbout {
+  display: none;
+  margin-block-start: var(--space-8);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
 .authFormBody {
   display: flex;
   flex-direction: column;
@@ -336,6 +343,10 @@
 
   .authArt {
     display: none;
+  }
+
+  .authAbout {
+    display: block;
   }
 
   .authForm {

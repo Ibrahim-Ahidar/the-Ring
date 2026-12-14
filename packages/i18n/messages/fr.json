@@ -429,7 +429,7 @@
         "placeholder": "Nom d'utilisateur exact",
         "submit": "Rechercher",
         "loading": "Recherche…",
-        "noResult": "Personne ne correspond à ce nom d'utilisateur.",
+        "noResult": "Personne ne correspond à ce nom d'utilisateur. Vérifiez l'orthographe, il doit être exact.",
         "resultsLabel": "Résultat de recherche"
       },
       "recents": {

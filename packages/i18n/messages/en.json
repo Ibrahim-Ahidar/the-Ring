@@ -429,7 +429,7 @@
         "placeholder": "Exact username",
         "submit": "Search",
         "loading": "Searching…",
-        "noResult": "No one matched that username.",
+        "noResult": "No one matched that username. Check the spelling, usernames must match exactly.",
         "resultsLabel": "Search result"
       },
       "recents": {
