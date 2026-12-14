@@ -28,6 +28,9 @@ create table if not exists auth.users (
   email text,
   email_confirmed_at timestamptz,
   raw_user_meta_data jsonb default '{}'::jsonb,
+  raw_app_meta_data jsonb default '{}'::jsonb,
+  encrypted_password text,
+  email_change text,
   created_at timestamptz not null default now()
 );
 
